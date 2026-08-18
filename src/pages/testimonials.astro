@@ -3,12 +3,31 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 
 const reviews = [
-  { quote: 'Joanie\'s infectious energy and her ability to teach are unmatched. Every class flies by and I leave feeling stronger and happier.', name: 'Amy', role: 'Corporate wellness' },
-  { quote: 'Her classes are a vital stress release for me. I look forward to them all week — they\'ve genuinely changed my routine.', name: 'Kathryn', role: 'Class member' },
-  { quote: 'I love the personalized attention and challenging combinations. Joanie pushes me in exactly the right way.', name: 'Taryn', role: 'Longtime student' },
-  { quote: 'Hands down the hardest, most rewarding classes in the area. You will sweat, and you will smile doing it.', name: 'Verified student', role: 'Group class' },
-  { quote: 'I was nervous about starting fitness at my age. Joanie made me feel welcome from minute one and now I never miss class.', name: 'Pat', role: 'The Villages' },
-  { quote: 'She truly meets you where you are. My balance and strength have improved more than I imagined possible.', name: 'Diane', role: 'Coresculpt regular' },
+  {
+    quote: 'I started taking Joanie’s kickboxing class through The Villages Enrichment Academy over two years ago. It was the best workout I’d had since moving here. I was energized and wanted more, so I signed up for Coresculpt and Bodysculpt too. I also attend her kickboxing class at Sawgrass—so much fun, with usually over 200 people exercising together. WHEEL! Joanie’s instruction is precise and direct. She tells me what muscles I should be feeling and how to hold my body so I don’t hurt this 69-year-old bod! Joanie is the best, hands down!',
+    name: 'Janet Guyer',
+    role: 'The Villages',
+  },
+  {
+    quote: 'Newly retired and just moving to The Villages, I wondered what to do to keep busy and stay healthy. I read about Joanie’s classes in the paper and decided to try one. Now I go three times a week—Bodysculpt, Coresculpt, and kickboxing! My joints are looser and the range of motion in my shoulders has improved significantly. Her classes are more than motivating; they’re entertaining! She builds the class to meet each individual’s needs, with modifications to all aspects of the exercises. Her upbeat, enthusiastic style keeps me coming back for more. After almost three years, my body thanks me every day. I feel 55, not 75. Thanks, Joanie!',
+    name: 'Kathy R.',
+    role: 'Client',
+  },
+  {
+    quote: 'Joanie is an amazing instructor who truly cares. She has been such an important part of my fitness journey and has helped me grow both physically and mentally. Her encouragement, positivity, and incredible energy in every class keep me motivated and excited to show up.',
+    name: 'Shauna',
+    role: 'Class member',
+  },
+  {
+    quote: 'Joanie is an excellent instructor! She encourages everyone to do their best at their own level, and she has such a contagious, positive attitude that makes the class so enjoyable—even when you don’t think you can do one more rep or exercise!',
+    name: 'TEA Student #23876',
+    role: 'The Enrichment Academy',
+  },
+  {
+    quote: 'Sick for nine months in 2024, I could not even pick up a golf club, much less swing one. As a former Village champion, this was killing me. Once I started feeling better, I knew I needed to get my strength and flexibility back to play high-level golf again. That’s when I signed up for Joanie’s Core and Bodysculpt classes. I also started attending her free kickboxing class at Sawgrass. The results have been amazing. I am stronger and more flexible than I have been in 20 years. Fitness-wise, she helped me turn back time. She’s a great instructor, and what she teaches works. I feel the benefits of it every day in everything I do. Now if she could only help my putting.',
+    name: 'Chuck Lynne',
+    role: 'Village client',
+  },
 ];
 ---
 
@@ -40,24 +59,13 @@ const reviews = [
     </div>
   </section>
 
-  <!-- Featured clients strip -->
+  <!-- CTA strip -->
   <section class="py-20 bg-dark text-white relative overflow-hidden hero-grain">
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <span class="text-brand-primary-light font-bold uppercase tracking-[0.2em] text-sm">Featured students</span>
-      <h2 class="text-3xl md:text-4xl text-white mt-3 mb-10">Real people, real momentum</h2>
-      <div class="grid sm:grid-cols-3 gap-7 max-w-4xl mx-auto">
-        {[
-          { stat: '3 yrs', label: 'Pat — never missed a Monday class' },
-          { stat: '−2 sizes', label: 'Diane — stronger and more confident' },
-          { stat: 'Daily', label: 'Kathryn — moves pain-free again' },
-        ].map(f => (
-          <div class="fade-in-up bg-white/5 border border-white/10 rounded-2xl p-8">
-            <div class="text-brand-primary-light font-heading text-3xl mb-2">{f.stat}</div>
-            <div class="text-white/75 text-[15px]">{f.label}</div>
-          </div>
-        ))}
-      </div>
-      <a href="/contact" class="btn-lift inline-flex items-center mt-12 px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Start Your Story — Free Class</a>
+    <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="text-brand-primary-light font-bold uppercase tracking-[0.2em] text-sm">Your turn</span>
+      <h2 class="text-3xl md:text-4xl text-white mt-3 mb-5">Come feel the difference for yourself</h2>
+      <p class="text-lg text-white/80 max-w-2xl mx-auto">Start with Joanie’s free weekly class at Sawgrass. All levels are welcome, and every movement can be adapted for you.</p>
+      <a href="/free-class" class="btn-lift inline-flex items-center mt-12 px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Start Your Story — Free Class</a>
     </div>
   </section>
 </BaseLayout>

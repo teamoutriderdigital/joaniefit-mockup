@@ -1,5 +1,5 @@
 <!-- Email-only inquiry form — no phone field (per client request) -->
-<form class="space-y-5" onsubmit="event.preventDefault()">
+<form class="space-y-5" data-contact-form>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
     <div>
       <label for="name" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Your Name <span class="text-brand-secondary">*</span></label>
@@ -30,8 +30,27 @@
 
   <button type="submit" class="btn-lift w-full sm:w-auto inline-flex items-center justify-center gap-2 px-10 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white font-bold uppercase tracking-wider rounded-full text-sm">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-    Send Joanie a Message
+    Prepare Email to Joanie
   </button>
 
-  <p class="text-xs text-muted">Joanie replies to every message personally by email.</p>
+  <p class="text-xs text-muted">This opens a pre-filled email in your mail app. If it does not open, email <a href="mailto:Joanie@JoanieFit.com" class="font-semibold text-brand-primary hover:text-brand-primary-dark underline">Joanie@JoanieFit.com</a> directly.</p>
 </form>
+
+<script>
+  const contactForm = document.querySelector('[data-contact-form]');
+
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const subject = `JoanieFit question: ${data.get('interest') || 'General inquiry'}`;
+    const body = [
+      `Name: ${data.get('name') || ''}`,
+      `Email: ${data.get('email') || ''}`,
+      `Interested in: ${data.get('interest') || 'Not specified'}`,
+      '',
+      `${data.get('details') || 'No additional message provided.'}`,
+    ].join('\n');
+
+    window.location.href = `mailto:Joanie@JoanieFit.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

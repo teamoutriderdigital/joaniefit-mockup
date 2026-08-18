@@ -2,75 +2,109 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 
-const categories = [
+const picks = [
   {
-    cat: 'Strength & Resistance',
-    picks: [
-      { name: 'Light Dumbbell Set', note: 'Joanie\'s go-to for Bodysculpt at home — a 3 / 5 / 8 lb set covers almost everyone.' },
-      { name: 'Resistance Band Loop Set', note: 'Travel-friendly and gentle on joints. Great for warm-ups and added challenge.' },
-    ],
+    name: 'Roots Apothecary',
+    eyebrow: 'Adaptive botanicals',
+    note: 'Roots Apothecary makes wellness simple with certified organic ingredients and adaptogenic mushrooms. Joanie especially loves the Adaptive Greens for daily nutrition and the raw honey for a natural boost.',
+    perk: '15% off with code HealthyLivingwJoanie',
+    href: 'https://nachercbd.com/?ref=yiifnvct',
   },
   {
-    cat: 'Recovery & Mobility',
-    picks: [
-      { name: 'Foam Roller', note: 'For easing tight muscles after class and keeping you moving comfortably.' },
-      { name: 'Supportive Mat', note: 'A thicker mat that\'s kind to knees and wrists during core work.' },
-    ],
+    name: 'Lunoes Weights',
+    eyebrow: 'Wearable resistance',
+    note: 'Beautifully made with high-quality materials that feel great to use. Joanie’s go-to favorites are the wrist weights—perfect for adding resistance to everyday movement or workouts.',
+    perk: '10% off with code JoanieFit',
+    href: null,
+    cta: 'Store link temporarily unavailable',
   },
   {
-    cat: 'Everyday Wellness',
-    picks: [
-      { name: 'Insulated Water Bottle', note: 'Stay hydrated through every class — keeps water cold for hours.' },
-      { name: 'Supportive Cross-Trainers', note: 'Joanie\'s pick for stable, cushioned footwear for low-impact classes.' },
-    ],
+    name: 'FarmHouse Fresh Goods',
+    eyebrow: 'Skincare & self-care',
+    note: 'Organic, sustainable skincare with farm-grown ingredients—plus an animal rescue on the farm. Joanie has loved their products for years; her personal favorite is the luxurious Moon Dip.',
+    perk: 'Shop through Joanie’s link',
+    href: 'https://farmhousefreshgoods.com/befitboxingbyjoaniefitllc',
+  },
+  {
+    name: 'ASFA Certifications',
+    eyebrow: 'For fitness professionals',
+    note: 'The American Sports & Fitness Association offers flexible, affordable online certifications for trainers and fitness professionals who want to keep their knowledge current.',
+    perk: '10% off with code JoanieFit',
+    href: 'https://www.americansportandfitness.com/',
+  },
+  {
+    name: 'Elite Sports',
+    eyebrow: 'Training gear',
+    note: 'Joanie’s source for boxing and training gear made to stand up to regular workouts.',
+    perk: 'Explore Joanie’s pick',
+    href: 'https://www.elitesports.com/',
+  },
+  {
+    name: 'Amazon Picks',
+    eyebrow: 'Everyday favorites',
+    note: 'A convenient collection of the workout, kitchen, recovery, and everyday items Joanie reaches for most.',
+    perk: 'See the latest collection',
+    href: 'https://www.amazon.com/shop/joaniefit/list/2XYC7W8OLAQGW?ref_=aipsflist',
+    cta: 'Shop Joanie’s Amazon list',
+  },
+  {
+    name: 'Lilly Pulitzer',
+    eyebrow: 'Colorful favorites',
+    note: 'Joanie’s bright, feel-good style picks for bringing a little more color to life beyond class.',
+    perk: 'New customers can join through Joanie’s referral',
+    href: 'https://www.lillypulitzer.com/r/0lM5w0000001cxrEAA',
+    cta: 'Join Club Lilly & shop',
   },
 ];
 ---
 
-<BaseLayout title="Picks & Perks">
+<BaseLayout title="Joanie's Picks & Perks">
   <Hero
     title="Joanie's picks & perks"
-    subtitle="The gear, tools and little extras Joanie actually uses and recommends — to help you move, recover and feel your best."
+    subtitle="I only share products here that I personally use and truly believe in. Each one has earned a spot in my daily life, whether it’s in my workouts, my kitchen, or my self-care routine. That way, you can feel comfortable and confident knowing these are items I stand behind. And as a thank-you for being part of my community, you’ll also get an exclusive discount—just for being one of my peeps!"
     image="/images/jf-photo-5.jpg"
     compact={true}
-    badges={["Tried & trusted", "Updated often"]}
+    badges={["Joanie's promise to you", "Personally used", "Exclusive perks"]}
   />
 
   <section class="py-20 md:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      {categories.map(group => (
-        <div class="fade-in-up">
-          <h2 class="text-2xl md:text-3xl text-dark mb-8 flex items-center gap-3">
-            <span class="w-8 h-1 bg-brand-secondary rounded-full"></span>
-            {group.cat}
-          </h2>
-          <div class="grid md:grid-cols-2 gap-7">
-            {group.picks.map(p => (
-              <div class="card-accent bg-white rounded-2xl border border-gray-100 p-7 flex items-start gap-5 shadow-sm hover:shadow-lg transition-all">
-                <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center flex-shrink-0">
-                  <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"/></svg>
-                </div>
-                <div class="flex-1">
-                  <h3 class="text-lg text-dark mb-2">{p.name}</h3>
-                  <p class="text-[15px] text-dark-light/80 leading-relaxed mb-4">{p.note}</p>
-                  <a href="#" class="inline-flex items-center text-sm font-bold uppercase tracking-wider text-brand-primary hover:text-brand-primary-dark">
-                    View this pick
-                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+        <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Tried, trusted &amp; shared</span>
+        <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Joanie’s current favorites</h2>
+        <p class="text-lg text-dark-light/80">From workout gear to recovery and self-care, these are the products Joanie genuinely uses.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {picks.map(pick => (
+          <article class="fade-in-up card-accent bg-white rounded-2xl border border-gray-100 p-7 flex flex-col shadow-sm hover:shadow-lg transition-all">
+            <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8L12 3z" /></svg>
+            </div>
+            <div class="text-xs font-bold uppercase tracking-widest text-brand-primary mb-2">{pick.eyebrow}</div>
+            <h3 class="text-xl text-dark mb-3">{pick.name}</h3>
+            <p class="text-[15px] text-dark-light/80 leading-relaxed mb-5 flex-1">{pick.note}</p>
+            <div class="text-sm font-bold text-brand-secondary mb-5">{pick.perk}</div>
+            {pick.href ? (
+              <a href={pick.href} target="_blank" rel="noopener sponsored" class="inline-flex items-center text-sm font-bold uppercase tracking-wider text-brand-primary hover:text-brand-primary-dark">
+                {pick.cta ?? 'Shop this pick'}
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+              </a>
+            ) : (
+              <span class="inline-flex items-center text-sm font-bold uppercase tracking-wider text-muted" role="status">
+                {pick.cta}
+              </span>
+            )}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
   <section class="py-12 bg-light-bg">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <p class="text-sm text-dark-light/70 leading-relaxed">
-        Some links above may be affiliate links, which means JoanieFit may earn a small commission
-        at no extra cost to you. Joanie only recommends products she trusts and uses herself.
+        Some links above are affiliate or referral links, which means JoanieFit may earn a small commission at no extra cost to you. Discounts and availability are set by each retailer and may change.
       </p>
     </div>
   </section>

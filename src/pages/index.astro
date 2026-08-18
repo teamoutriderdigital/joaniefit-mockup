@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StatBar from '../components/StatBar.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 
-const YOUTUBE = 'https://www.youtube.com/@VillagesHealthyLiving';
+const YOUTUBE = 'https://www.youtube.com/@VillagesHealthyLiving/membership';
 
 // Rotating hero — high-res photos of Joanie's classes in The Villages
 const heroImages = [
-  '/images/hero-pano.jpg',
+  '/images/hero-community.jpg',
   '/images/villages-sawgrass-group.jpg',
   '/images/joanie-class.jpg',
   '/images/villages-members.jpg',
@@ -45,9 +45,21 @@ const reasons = [
 ];
 
 const testimonials = [
-  { quote: 'Joanie’s infectious energy makes every class fly by. I leave feeling stronger and happier every single time.', name: 'Amy', role: 'Class member' },
-  { quote: 'Her classes are my vital stress release. I’ve never stuck with a fitness routine like this before.', name: 'Kathryn', role: 'Member' },
-  { quote: 'The challenging combinations keep me motivated. Joanie meets you where you are and pushes you further.', name: 'Taryn', role: 'Longtime student' },
+  {
+    quote: 'Joanie’s instruction is precise and direct. She tells me what muscles I should be feeling and how to hold my body. Joanie is the best, hands down!',
+    name: 'Janet Guyer',
+    role: 'The Villages',
+  },
+  {
+    quote: 'Her upbeat, enthusiastic style keeps me coming back for more. After almost three years, my body thanks me every day. I feel 55, not 75!',
+    name: 'Kathy R.',
+    role: 'Client',
+  },
+  {
+    quote: 'Joanie is an amazing instructor who truly cares. Her encouragement, positivity, and incredible energy keep me motivated and excited to show up.',
+    name: 'Shauna',
+    role: 'Class member',
+  },
 ];
 ---
 
@@ -130,7 +142,8 @@ const testimonials = [
         </p>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-8">
           No intimidation, no pressure — just smart, joyful movement alongside neighbors who
-          become friends. Classes are kept small, so you're never lost in the crowd.
+          become friends. Joanie's motivational coaching keeps every class focused, welcoming,
+          and fun.
         </p>
         <a href="/story" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
           Read Joanie's Story

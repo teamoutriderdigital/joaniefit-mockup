@@ -3,60 +3,157 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 
 const items = [
-  { name: 'JoanieFit Tee', desc: 'Soft, breathable cotton-blend tee with the JoanieFit mark. Perfect for class or errands.' },
-  { name: 'Performance Tank', desc: 'Lightweight, moisture-wicking tank that moves with you through kickboxing and Bodysculpt.' },
-  { name: 'Class Tote & Towel', desc: 'Carry your water, mat strap and towel in style — branded essentials for every session.' },
+  { name: 'HLS Performance Tank', desc: 'A lightweight, movement-friendly tank for classes, walks, and warm Florida days.' },
+  { name: 'HLS Long-Sleeve Tee', desc: 'A comfortable extra layer with Villages Healthy Living spirit.' },
+  { name: 'HLS Crew-Neck Tee', desc: 'The everyday classic—easy to wear to class or around The Villages.' },
+  { name: 'HLS Hat', desc: 'A sporty finishing touch for outdoor classes and everyday adventures.' },
 ];
 ---
 
-<BaseLayout title="JoanieFit Gear">
+<BaseLayout title="Villages Healthy Living Gear">
   <Hero
-    title="JoanieFit gear"
-    subtitle="Comfortable, motivating apparel to wear to class and beyond. Tell us what you'd like — we'll let you know the moment it's ready."
+    title="Villages Healthy Living gear"
+    subtitle="Performance tanks, long-sleeve tees, crew-neck tees, and hats made for movement and life in The Villages. Send or print the order form below to get started."
     image="/images/joaniefit-tee.jpg"
     compact={true}
-    badges={["Made for movement", "Limited runs"]}
+    badges={["Made for movement", "Order by email", "Printable form"]}
   />
 
-  <!-- Product previews -->
   <section class="py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">The Collection</span>
-        <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Wear your strong</h2>
-        <p class="text-lg text-dark-light/80">A first look at JoanieFit gear. Drop your email below and we'll tell you when each piece is available.</p>
+        <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Wear your healthy living</h2>
+        <p class="text-lg text-dark-light/80">Choose your favorites below. Joanie will confirm available colors, sizes, pricing, and pickup or mailing details before payment.</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-        {items.map(it => (
-          <div class="fade-in-up bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-            <div class="aspect-[4/3] bg-light-bg flex items-center justify-center">
-              <svg class="w-16 h-16 text-brand-primary/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 2-2 4-2-1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V9L6 10 4 6l4-2 2 2h4l2-2z"/></svg>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        {items.map((item, i) => (
+          <article class="fade-in-up bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
+            <div class="aspect-[4/3] bg-light-bg flex items-center justify-center overflow-hidden">
+              {i === 0 ? (
+                <img src="/images/joaniefit-tee.jpg" alt="Villages Healthy Living performance apparel" class="w-full h-full object-cover object-[center_30%]" />
+              ) : (
+                <svg class="w-16 h-16 text-brand-primary/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 2-2 4-2-1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V9L6 10 4 6l4-2 2 2h4l2-2z" /></svg>
+              )}
             </div>
             <div class="p-7">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-xl text-dark">{it.name}</h3>
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-secondary">Coming soon</span>
-              </div>
-              <p class="text-[15px] text-dark-light/80 leading-relaxed">{it.desc}</p>
+              <h3 class="text-xl text-dark mb-3">{item.name}</h3>
+              <p class="text-[15px] text-dark-light/80 leading-relaxed">{item.desc}</p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Notify email form -->
-  <section class="py-16 bg-light-bg">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-white rounded-2xl border border-gray-100 p-10 shadow-sm text-center">
-        <h2 class="text-3xl text-dark mb-3">Be the first to know</h2>
-        <p class="text-lg text-dark-light/80 mb-8">Leave your email and we'll send a note the moment gear drops. No spam — just gear.</p>
-        <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto" onsubmit="event.preventDefault()">
-          <label for="gear-email" class="sr-only">Email address</label>
-          <input type="email" id="gear-email" required placeholder="you@email.com" class="flex-1 px-5 py-4 bg-light-bg border-0 rounded-full focus:ring-2 focus:ring-brand-primary/50 outline-none transition text-[15px] placeholder:text-muted" />
-          <button type="submit" class="btn-lift inline-flex items-center justify-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full whitespace-nowrap">Notify Me</button>
+  <section class="py-16 bg-light-bg" id="order-form">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-2xl border border-gray-100 p-6 md:p-10 shadow-sm" data-order-sheet>
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5 mb-8">
+          <div>
+            <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Gear Order Form</span>
+            <h2 class="text-3xl text-dark mt-2 mb-3">Tell Joanie what you’d like</h2>
+            <p class="text-dark-light/80 max-w-2xl">Email this form or print it and bring it to class. This is an order request; Joanie will confirm availability and your total before you pay.</p>
+          </div>
+          <button type="button" data-print-order class="btn-lift inline-flex items-center justify-center px-6 py-3 border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white text-sm font-bold uppercase tracking-wider rounded-full whitespace-nowrap" data-print-hidden>
+            Print Form
+          </button>
+        </div>
+
+        <form data-gear-order>
+          <div class="grid md:grid-cols-2 gap-5 mb-8">
+            <div>
+              <label for="gear-name" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Name <span class="text-brand-secondary">*</span></label>
+              <input id="gear-name" name="customer-name" required class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+            </div>
+            <div>
+              <label for="gear-email" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Email <span class="text-brand-secondary">*</span></label>
+              <input type="email" id="gear-email" name="customer-email" required class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto mb-8">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr class="border-b-2 border-brand-primary/20">
+                  <th class="py-3 pr-4 text-xs font-bold uppercase tracking-wider text-dark/70">Item</th>
+                  <th class="py-3 px-2 text-xs font-bold uppercase tracking-wider text-dark/70 w-24">Qty</th>
+                  <th class="py-3 px-2 text-xs font-bold uppercase tracking-wider text-dark/70 w-32">Size</th>
+                  <th class="py-3 pl-2 text-xs font-bold uppercase tracking-wider text-dark/70">Color / notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((item, i) => (
+                  <tr class="border-b border-gray-100">
+                    <td class="py-4 pr-4 font-semibold text-dark">{item.name}</td>
+                    <td class="py-4 px-2"><input type="number" min="0" value="0" name={`qty-${i}`} aria-label={`${item.name} quantity`} class="w-20 px-3 py-2.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none" /></td>
+                    <td class="py-4 px-2"><input name={`size-${i}`} aria-label={`${item.name} size`} placeholder={item.name.includes('Hat') ? 'N/A' : 'S–3XL'} class="w-28 px-3 py-2.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none" /></td>
+                    <td class="py-4 pl-2"><input name={`notes-${i}`} aria-label={`${item.name} color or notes`} class="w-full px-3 py-2.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none" /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mb-7">
+            <div>
+              <label for="delivery" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Pickup or mailing preference</label>
+              <input id="delivery" name="delivery" placeholder="Bring to class, pickup, or mail to…" class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+            </div>
+            <div>
+              <label for="order-notes" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Anything else?</label>
+              <input id="order-notes" name="order-notes" class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-brand-primary/5 border border-brand-primary/10 p-5 mb-7">
+            <p class="text-sm text-dark-light/80 leading-relaxed"><strong class="text-dark">Payment:</strong> Joanie will send confirmed payment instructions after checking your order. Never send a password, bank login, or one-time verification code—JoanieFit will never ask for them.</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4" data-print-hidden>
+            <button type="submit" class="btn-lift inline-flex items-center justify-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Email Order Request</button>
+            <p class="text-sm text-muted">Opens a pre-filled email to Joanie@JoanieFit.com.</p>
+          </div>
         </form>
       </div>
     </div>
   </section>
+
+  <script>
+    const orderForm = document.querySelector('[data-gear-order]');
+    const products = ['HLS Performance Tank', 'HLS Long-Sleeve Tee', 'HLS Crew-Neck Tee', 'HLS Hat'];
+
+    orderForm?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(orderForm);
+      const lines = products.map((product, index) => {
+        const qty = data.get(`qty-${index}`) || '0';
+        const size = data.get(`size-${index}`) || 'Not specified';
+        const notes = data.get(`notes-${index}`) || 'None';
+        return `${product}: Qty ${qty} | Size ${size} | Color/notes: ${notes}`;
+      });
+      const body = [
+        `Name: ${data.get('customer-name') || ''}`,
+        `Email: ${data.get('customer-email') || ''}`,
+        '',
+        ...lines,
+        '',
+        `Pickup or mailing preference: ${data.get('delivery') || 'Not specified'}`,
+        `Other notes: ${data.get('order-notes') || 'None'}`,
+      ].join('\n');
+      window.location.href = `mailto:Joanie@JoanieFit.com?subject=${encodeURIComponent('Villages Healthy Living gear order request')}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.querySelector('[data-print-order]')?.addEventListener('click', () => window.print());
+  </script>
+
+  <style>
+    @media print {
+      :global(header), :global(footer), :global(section:not(#order-form)), [data-print-hidden] { display: none !important; }
+      #order-form { padding: 0 !important; background: white !important; }
+      [data-order-sheet] { box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+      input { background: white !important; border: 1px solid #777 !important; }
+    }
+  </style>
 </BaseLayout>
