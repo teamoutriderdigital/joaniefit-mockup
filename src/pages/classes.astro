@@ -14,7 +14,7 @@ const classes = [
     name: 'Bodysculpt',
     img: '/images/class-bodysculpt.jpg',
     tag: 'Strength',
-    blurb: 'Light weights, big results. Bodysculpt builds the lean, functional strength that keeps you independent — lifting, carrying, and moving through daily life with ease.',
+    blurb: 'Light weights, big results. Bodysculpt builds the lean, functional strength that keeps you independent: lifting, carrying, and moving through daily life with ease.',
     points: ['Full-body resistance training', 'Bone & muscle health', 'Scalable to every ability'],
   },
   {
@@ -27,10 +27,13 @@ const classes = [
 ];
 ---
 
-<BaseLayout title="Classes in The Villages">
+<BaseLayout
+  title="Senior Fitness Classes in The Villages, FL"
+  description="Low Impact Kickboxing, Bodysculpt and Coresculpt classes for active seniors in The Villages, FL. Register through the Enrichment Academy or try Joanie's free weekly class at Sawgrass."
+>
   <Hero
     title="Classes in The Villages"
-    subtitle="Low-impact, high-energy group fitness designed for active seniors. Find the class that fits you — and start with one for free."
+    subtitle="Low-impact, high-energy group fitness designed for active seniors. Find the class that fits you, and start with one for free."
     image="/images/villages-sawgrass-group.jpg"
     compact={true}
     badges={["Low impact", "Motivational training", "All levels welcome"]}
@@ -44,7 +47,7 @@ const classes = [
         <div class="grid lg:grid-cols-2 gap-12 items-center fade-in-up">
           <div class:list={[i % 2 === 1 && "lg:order-2"]}>
             <div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3]">
-              <img src={c.img} alt={c.name} class="w-full h-full object-cover" />
+              <img src={c.img} alt={`${c.name} class with Joanie in The Villages, FL`} class="w-full h-full object-cover" />
             </div>
           </div>
           <div class:list={[i % 2 === 1 && "lg:order-1"]}>
@@ -73,7 +76,7 @@ const classes = [
         <h2 class="text-3xl text-dark mb-4">The Free Class at Sawgrass</h2>
         <p class="text-lg text-dark-light/85 max-w-2xl mx-auto mb-8">
           The best way to meet Joanie is to move with her. Her Wednesday class at Sawgrass is
-          free to everyone, every week — no sign-up, no fee. Bring water, wear comfortable shoes,
+          free to everyone, every week. No sign-up, no fee. Bring water, wear comfortable shoes,
           and come as you are.
         </p>
         <a href="/free-class" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">See the Free Class Details</a>
@@ -92,7 +95,7 @@ const classes = [
         {[
           { n: '1', t: 'Find the class in the catalog', d: 'JoanieFit classes are listed in the Enrichment Academy catalog. Browse the catalog to see current class days, times and locations.' },
           { n: '2', t: 'Register with the Enrichment Academy', d: 'Class registration is handled through The Villages Enrichment Academy. Visit their site to register and see current pricing.', link: { label: 'Visit the Enrichment Academy', href: 'https://www.theenrichmentacademy.org/' } },
-          { n: '3', t: 'Show up & have fun', d: 'Arrive a few minutes early, bring water, and let Joanie know it\'s your first time. That\'s it — you\'re in!' },
+          { n: '3', t: 'Show up & have fun', d: 'Arrive a few minutes early, bring water, and let Joanie know it\'s your first time. That\'s it, you\'re in!' },
         ].map(s => (
           <div class="fade-in-up bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
             <div class="w-12 h-12 rounded-full bg-brand-primary text-white font-heading text-xl flex items-center justify-center mb-5">{s.n}</div>

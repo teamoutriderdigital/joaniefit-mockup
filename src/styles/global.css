@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* JoanieFit — energetic & bold turquoise (senior-accessible) */
+/* JoanieFit: energetic & bold turquoise (senior-accessible) */
 @theme {
   --color-brand-primary: #0B6E66;        /* buttons + links/headings on white (AA) */
   --color-brand-primary-dark: #08544E;   /* button hover */
@@ -37,7 +37,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
 }
 
-/* Scroll-triggered fade-in — only hidden when JS is available to reveal it.
+/* Scroll-triggered fade-in: only hidden when JS is available to reveal it.
    Without JS (or before it runs) content stays fully visible (a11y-safe). */
 html.js .fade-in-up {
   opacity: 0;

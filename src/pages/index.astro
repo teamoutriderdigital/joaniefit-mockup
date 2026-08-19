@@ -5,7 +5,7 @@ import ServiceCard from '../components/ServiceCard.astro';
 
 const YOUTUBE = 'https://www.youtube.com/@VillagesHealthyLiving/membership';
 
-// Rotating hero — high-res photos of Joanie's classes in The Villages
+// Rotating hero: high-res photos of Joanie's classes in The Villages
 const heroImages = [
   '/images/hero-community.jpg',
   '/images/villages-sawgrass-group.jpg',
@@ -17,7 +17,7 @@ const heroBadges = ['The Villages, FL', 'Active senior fitness', 'All levels wel
 const classes = [
   {
     title: 'Low Impact Kickboxing',
-    description: 'All the energy and fun of kickboxing — combinations, cardio and core — with joint-friendly movement designed for active bodies.',
+    description: 'All the energy and fun of kickboxing, with combinations, cardio and core built on joint-friendly movement designed for active bodies.',
     icon: '<svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
   },
   {
@@ -32,16 +32,16 @@ const classes = [
   },
   {
     title: 'Free Class at Sawgrass',
-    description: 'Joanie\'s Wednesday class at Sawgrass is free to everyone, every week — no commitment, just bring water and a smile.',
+    description: 'Joanie\'s Wednesday class at Sawgrass is free to everyone, every week. No commitment, just bring water and a smile.',
     icon: '<svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
   },
 ];
 
 const reasons = [
   { title: 'Teaching since 1982', text: 'Four decades of real coaching experience. Joanie has guided thousands of bodies safely and effectively.' },
-  { title: 'Built for active seniors', text: 'Every class is designed to build strength, mobility and durability for this stage of life — never one-size-fits-all.' },
+  { title: 'Built for active seniors', text: 'Every class is designed to build strength, mobility and durability for this stage of life. Never one-size-fits-all.' },
   { title: 'Energy that’s contagious', text: 'Students describe Joanie’s classes as the highlight of their week. You’ll work hard and leave smiling.' },
-  { title: 'Right here in The Villages', text: 'Classes meet at recreation centers around The Villages — convenient, friendly and close to home.' },
+  { title: 'Right here in The Villages', text: 'Classes meet at recreation centers around The Villages. Convenient, friendly and close to home.' },
 ];
 
 const testimonials = [
@@ -63,7 +63,10 @@ const testimonials = [
 ];
 ---
 
-<BaseLayout title="Active Senior Fitness in The Villages, FL">
+<BaseLayout
+  title="Active Senior Fitness Classes in The Villages, FL"
+  description="Low-impact fitness classes for active seniors in The Villages, FL. Joanie has taught fitness since 1982: kickboxing, Bodysculpt, Coresculpt and a free weekly class at Sawgrass."
+>
   <!-- Rotating hi-res photo hero -->
   <section class="relative overflow-hidden hero-grain py-24 md:py-32 lg:py-40">
     <div class="absolute inset-0">
@@ -85,7 +88,7 @@ const testimonials = [
           <span class="w-8 h-px bg-brand-primary-light"></span>Fitness for life
         </span>
         <h1 class="font-heading leading-tight text-4xl md:text-5xl lg:text-6xl" style="color:#fff;">
-          Strength, mobility &amp; durability — for this phase of life.
+          Strength, mobility &amp; durability for this phase of life.
         </h1>
         <p class="text-white/85 mt-5 leading-relaxed text-lg md:text-xl max-w-2xl">
           Joanie has been teaching fitness since 1982. Join her low-impact classes in The Villages
@@ -134,14 +137,14 @@ const testimonials = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
       <div class="fade-in-up">
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Meet Joanie</span>
-        <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-6">Fitness for life — guided by someone who's done it for 40+ years</h2>
+        <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-6">Fitness for life, guided by someone who's done it for 40+ years</h2>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-5">
           Joanie's knowledge of fitness and her genuine passion shine through in every class. She
           helps you realize how much your body is capable of and guides you through this phase of
           life with confidence and care.
         </p>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-8">
-          No intimidation, no pressure — just smart, joyful movement alongside neighbors who
+          No intimidation, no pressure. Just smart, joyful movement alongside neighbors who
           become friends. Joanie's motivational coaching keeps every class focused, welcoming,
           and fun.
         </p>
@@ -164,7 +167,7 @@ const testimonials = [
       <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">The Classes</span>
         <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Move strong, feel capable</h2>
-        <p class="text-lg text-dark-light/80">Four ways to train with Joanie in The Villages — start with a free class anytime.</p>
+        <p class="text-lg text-dark-light/80">Four ways to train with Joanie in The Villages. Start with a free class anytime.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {classes.map(c => (
@@ -243,7 +246,7 @@ const testimonials = [
         <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-6">Work out with Joanie online</h2>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-8">
           Joanie's <strong>Villages Healthy Living</strong> channel brings her classes to your living
-          room. Your first class is free — then join through membership to unlock the full library
+          room. Your first class is free, then join through membership to unlock the full library
           and follow along anytime, at your own pace.
         </p>
         <a href={YOUTUBE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
@@ -258,7 +261,7 @@ const testimonials = [
     <div class="absolute inset-0 hero-brand-bg"></div>
     <div class="absolute -top-24 -right-20 w-[36rem] h-[36rem] rounded-full bg-brand-primary-light/15 blur-3xl pointer-events-none"></div>
     <div class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl md:text-4xl text-white mb-5">Your first class is on us — every week</h2>
+      <h2 class="text-3xl md:text-4xl text-white mb-5">Your first class is on us, every week</h2>
       <p class="text-lg text-white/85 mb-9">Joanie's Wednesday class at Sawgrass is free to everyone. Come see why students have trained with her for years.</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/free-class" class="btn-lift inline-flex items-center justify-center px-8 py-4 bg-white text-brand-primary-dark hover:bg-white/90 text-sm font-bold uppercase tracking-wider rounded-full">Take a Free Class</a>

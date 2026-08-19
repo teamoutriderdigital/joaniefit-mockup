@@ -6,9 +6,38 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
 }
 
-const { title, description = "Active senior fitness classes with Joanie in The Villages, FL — low-impact kickboxing, Bodysculpt, Coresculpt and a free class. Fitness for life." } = Astro.props;
+const {
+  title,
+  description = "Active senior fitness classes with Joanie in The Villages, FL: low-impact kickboxing, Bodysculpt, Coresculpt and a free weekly class at Sawgrass. Fitness for life.",
+  ogImage = '/images/hero-community.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+const fullTitle = `${title} | JoanieFit`;
+
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["LocalBusiness", "HealthClub"],
+  "name": "JoanieFit",
+  "description": "Low-impact group fitness classes for active seniors in The Villages, Florida, taught by Joanie since 1982.",
+  "url": Astro.site?.toString(),
+  "email": "Joanie@JoanieFit.com",
+  "slogan": "Fitness for life",
+  "areaServed": {
+    "@type": "City",
+    "name": "The Villages",
+    "address": { "@type": "PostalAddress", "addressRegion": "FL", "addressCountry": "US" }
+  },
+  "founder": { "@type": "Person", "name": "Joanie", "jobTitle": "Fitness Instructor" },
+  "sameAs": [
+    "https://www.youtube.com/@VillagesHealthyLiving",
+    "https://www.instagram.com/joaniefit"
+  ]
+};
 ---
 
 <!DOCTYPE html>
@@ -17,12 +46,26 @@ const { title, description = "Active senior fitness classes with Joanie in The V
   <script is:inline>document.documentElement.classList.add('js');</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <title>{title} | JoanieFit</title>
+  <link rel="canonical" href={canonicalURL} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JoanieFit" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:image" content={ogImageURL} />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL} />
+  <link rel="sitemap" href="/sitemap.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 </head>
 <body class="bg-white text-dark-light">
   <Header currentPath={Astro.url.pathname} />

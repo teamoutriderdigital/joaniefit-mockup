@@ -4,12 +4,12 @@ import Hero from '../components/Hero.astro';
 
 const reviews = [
   {
-    quote: 'I started taking Joanie’s kickboxing class through The Villages Enrichment Academy over two years ago. It was the best workout I’d had since moving here. I was energized and wanted more, so I signed up for Coresculpt and Bodysculpt too. I also attend her kickboxing class at Sawgrass—so much fun, with usually over 200 people exercising together. WHEEL! Joanie’s instruction is precise and direct. She tells me what muscles I should be feeling and how to hold my body so I don’t hurt this 69-year-old bod! Joanie is the best, hands down!',
+    quote: 'I started taking Joanie’s kickboxing class through The Villages Enrichment Academy over two years ago. It was the best workout I’d had since moving here. I was energized and wanted more, so I signed up for Coresculpt and Bodysculpt too. I also attend her kickboxing class at Sawgrass. So much fun, with usually over 200 people exercising together. WHEEL! Joanie’s instruction is precise and direct. She tells me what muscles I should be feeling and how to hold my body so I don’t hurt this 69-year-old bod! Joanie is the best, hands down!',
     name: 'Janet Guyer',
     role: 'The Villages',
   },
   {
-    quote: 'Newly retired and just moving to The Villages, I wondered what to do to keep busy and stay healthy. I read about Joanie’s classes in the paper and decided to try one. Now I go three times a week—Bodysculpt, Coresculpt, and kickboxing! My joints are looser and the range of motion in my shoulders has improved significantly. Her classes are more than motivating; they’re entertaining! She builds the class to meet each individual’s needs, with modifications to all aspects of the exercises. Her upbeat, enthusiastic style keeps me coming back for more. After almost three years, my body thanks me every day. I feel 55, not 75. Thanks, Joanie!',
+    quote: 'Newly retired and just moving to The Villages, I wondered what to do to keep busy and stay healthy. I read about Joanie’s classes in the paper and decided to try one. Now I go three times a week: Bodysculpt, Coresculpt, and kickboxing! My joints are looser and the range of motion in my shoulders has improved significantly. Her classes are more than motivating; they’re entertaining! She builds the class to meet each individual’s needs, with modifications to all aspects of the exercises. Her upbeat, enthusiastic style keeps me coming back for more. After almost three years, my body thanks me every day. I feel 55, not 75. Thanks, Joanie!',
     name: 'Kathy R.',
     role: 'Client',
   },
@@ -19,7 +19,7 @@ const reviews = [
     role: 'Class member',
   },
   {
-    quote: 'Joanie is an excellent instructor! She encourages everyone to do their best at their own level, and she has such a contagious, positive attitude that makes the class so enjoyable—even when you don’t think you can do one more rep or exercise!',
+    quote: 'Joanie is an excellent instructor! She encourages everyone to do their best at their own level, and she has such a contagious, positive attitude that makes the class so enjoyable, even when you don’t think you can do one more rep or exercise!',
     name: 'TEA Student #23876',
     role: 'The Enrichment Academy',
   },
@@ -31,7 +31,10 @@ const reviews = [
 ];
 ---
 
-<BaseLayout title="Reviews & Featured Students">
+<BaseLayout
+  title="Reviews & Featured Students"
+  description="Read what students say about Joanie's fitness classes in The Villages, FL: stronger bodies, better balance, looser joints and workouts that are the highlight of their week."
+>
   <Hero
     title="What students say"
     subtitle="For over 40 years, people have kept coming back to Joanie's classes. Here's why."
@@ -65,7 +68,7 @@ const reviews = [
       <span class="text-brand-primary-light font-bold uppercase tracking-[0.2em] text-sm">Your turn</span>
       <h2 class="text-3xl md:text-4xl text-white mt-3 mb-5">Come feel the difference for yourself</h2>
       <p class="text-lg text-white/80 max-w-2xl mx-auto">Start with Joanie’s free weekly class at Sawgrass. All levels are welcome, and every movement can be adapted for you.</p>
-      <a href="/free-class" class="btn-lift inline-flex items-center mt-12 px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Start Your Story — Free Class</a>
+      <a href="/free-class" class="btn-lift inline-flex items-center mt-12 px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Start Your Story with a Free Class</a>
     </div>
   </section>
 </BaseLayout>

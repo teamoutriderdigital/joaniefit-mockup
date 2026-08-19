@@ -5,12 +5,15 @@ import StatBar from '../components/StatBar.astro';
 
 const values = [
   { t: 'Meet you where you are', d: 'Every body is different. Joanie scales every movement so you\'re challenged, never overwhelmed.' },
-  { t: 'Strength for real life', d: 'The goal isn\'t just fitness — it\'s carrying groceries, playing with grandkids, and moving freely.' },
+  { t: 'Strength for real life', d: 'The goal isn\'t just fitness: it\'s carrying groceries, playing with grandkids, and moving freely.' },
   { t: 'Joy in the work', d: 'Class should be the best hour of your day. Expect energy, laughter and a real sense of community.' },
 ];
 ---
 
-<BaseLayout title="Joanie's Story">
+<BaseLayout
+  title="Joanie's Story"
+  description="Joanie has taught fitness since 1982, coaching thousands of students. Now in The Villages, FL, she leads energetic, low-impact classes that help active seniors stay strong and mobile."
+>
   <Hero
     title="Joanie's story"
     subtitle="Four decades of teaching. One simple mission: help you discover how much your body is still capable of."
@@ -31,18 +34,18 @@ const values = [
         <div class="space-y-5 text-lg text-dark-light/85 leading-relaxed">
           <p>
             Joanie has been teaching fitness since 1982. Over four decades, she has coached
-            thousands of people — and along the way, she's learned what truly matters: helping
+            thousands of people, and along the way she's learned what truly matters: helping
             people feel strong, capable and confident in their own bodies.
           </p>
           <p>
-            Now based in The Villages, Florida, Joanie focuses on what she loves most — leading
+            Now based in The Villages, Florida, Joanie focuses on what she loves most: leading
             energetic, low-impact classes for active seniors. Her deep knowledge of fitness and her
             genuine warmth make every session feel personal, no matter the class size.
           </p>
           <p>
             Her philosophy is simple: movement is a gift, and it's never too late to get stronger.
             She guides you through this phase of life with an emphasis on strength, mobility and
-            durability — so you can keep doing all the things you love.
+            durability, so you can keep doing all the things you love.
           </p>
         </div>
       </div>

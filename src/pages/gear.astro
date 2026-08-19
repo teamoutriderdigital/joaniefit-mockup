@@ -5,12 +5,15 @@ import Hero from '../components/Hero.astro';
 const items = [
   { name: 'HLS Performance Tank', desc: 'A lightweight, movement-friendly tank for classes, walks, and warm Florida days.' },
   { name: 'HLS Long-Sleeve Tee', desc: 'A comfortable extra layer with Villages Healthy Living spirit.' },
-  { name: 'HLS Crew-Neck Tee', desc: 'The everyday classic—easy to wear to class or around The Villages.' },
+  { name: 'HLS Crew-Neck Tee', desc: 'The everyday classic, easy to wear to class or around The Villages.' },
   { name: 'HLS Hat', desc: 'A sporty finishing touch for outdoor classes and everyday adventures.' },
 ];
 ---
 
-<BaseLayout title="Villages Healthy Living Gear">
+<BaseLayout
+  title="Villages Healthy Living Gear"
+  description="Shop Villages Healthy Living apparel: performance tanks, long-sleeve tees, crew-neck tees and hats. Order by email or printable form, and Joanie confirms sizes and pricing."
+>
   <Hero
     title="Villages Healthy Living gear"
     subtitle="Performance tanks, long-sleeve tees, crew-neck tees, and hats made for movement and life in The Villages. Send or print the order form below to get started."
@@ -108,7 +111,7 @@ const items = [
           </div>
 
           <div class="rounded-xl bg-brand-primary/5 border border-brand-primary/10 p-5 mb-7">
-            <p class="text-sm text-dark-light/80 leading-relaxed"><strong class="text-dark">Payment:</strong> Joanie will send confirmed payment instructions after checking your order. Never send a password, bank login, or one-time verification code—JoanieFit will never ask for them.</p>
+            <p class="text-sm text-dark-light/80 leading-relaxed"><strong class="text-dark">Payment:</strong> Joanie will send confirmed payment instructions after checking your order. Never send a password, bank login, or one-time verification code. JoanieFit will never ask for them.</p>
           </div>
 
           <div class="flex flex-col sm:flex-row sm:items-center gap-4" data-print-hidden>
