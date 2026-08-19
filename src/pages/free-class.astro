@@ -17,7 +17,7 @@ const schedule = [
   <Hero
     title="Take a free class at Sawgrass"
     subtitle="Joanie's Wednesday class at Sawgrass is free to everyone, every week. No sign-up, no fee. Just show up and move."
-    image="/images/hero-pano.jpg"
+    image="/images/hero-pano.webp"
     compact={true}
     badges={["Free for everyone", "Every Wednesday", "The Villages, FL"]}
     primaryCta={{ label: "Get Directions", href: SAWGRASS_MAP }}
@@ -53,7 +53,7 @@ const schedule = [
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden grid md:grid-cols-2">
         <div class="aspect-[4/3] md:aspect-auto">
-          <img src="/images/villages-sawgrass-group.jpg" alt="Joanie's class gathered at Sawgrass Grove" class="w-full h-full object-cover" />
+          <img src="/images/villages-sawgrass-group.webp" alt="Joanie's class gathered at Sawgrass Grove" width="1800" height="1350" loading="lazy" decoding="async" class="w-full h-full object-cover" />
         </div>
         <div class="p-10 flex flex-col justify-center">
           <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Where</span>
@@ -61,7 +61,7 @@ const schedule = [
           <p class="text-lg text-dark-light/85 leading-relaxed mb-2">766 Marilee Place</p>
           <p class="text-lg text-dark-light/85 leading-relaxed mb-8">The Villages, FL 34785</p>
           <a href={SAWGRASS_MAP} target="_blank" rel="noopener" class="btn-lift inline-flex items-center self-start px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+            <svg aria-hidden="true" class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
             Open in Maps
           </a>
         </div>
@@ -84,7 +84,7 @@ const schedule = [
         ].map(x => (
           <div class="fade-in-up bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
             <div class="w-11 h-11 rounded-full bg-brand-primary/10 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <svg aria-hidden="true" class="w-6 h-6 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             </div>
             <h3 class="text-xl text-dark mb-3">{x.t}</h3>
             <p class="text-[15px] text-dark-light/80 leading-relaxed">{x.d}</p>

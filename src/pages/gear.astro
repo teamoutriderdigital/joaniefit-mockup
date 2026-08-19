@@ -17,7 +17,7 @@ const items = [
   <Hero
     title="Villages Healthy Living gear"
     subtitle="Performance tanks, long-sleeve tees, crew-neck tees, and hats made for movement and life in The Villages. Send or print the order form below to get started."
-    image="/images/joaniefit-tee.jpg"
+    image="/images/joaniefit-tee.webp"
     compact={true}
     badges={["Made for movement", "Order by email", "Printable form"]}
   />
@@ -35,7 +35,7 @@ const items = [
           <article class="fade-in-up bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
             <div class="aspect-[4/3] bg-light-bg flex items-center justify-center overflow-hidden">
               {i === 0 ? (
-                <img src="/images/joaniefit-tee.jpg" alt="Villages Healthy Living performance apparel" class="w-full h-full object-cover object-[center_30%]" />
+                <img src="/images/joaniefit-tee.webp" alt="Villages Healthy Living performance apparel" loading="lazy" decoding="async" class="w-full h-full object-cover object-[center_30%]" />
               ) : (
                 <svg class="w-16 h-16 text-brand-primary/40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 4l4 2-2 4-2-1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V9L6 10 4 6l4-2 2 2h4l2-2z" /></svg>
               )}
@@ -68,11 +68,11 @@ const items = [
           <div class="grid md:grid-cols-2 gap-5 mb-8">
             <div>
               <label for="gear-name" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Name <span class="text-brand-secondary">*</span></label>
-              <input id="gear-name" name="customer-name" required class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+              <input id="gear-name" name="customer-name" required autocomplete="name" class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
             </div>
             <div>
               <label for="gear-email" class="block text-xs font-bold uppercase tracking-wider text-dark/70 mb-2">Email <span class="text-brand-secondary">*</span></label>
-              <input type="email" id="gear-email" name="customer-email" required class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
+              <input type="email" id="gear-email" name="customer-email" required autocomplete="email" class="w-full px-4 py-3.5 bg-light-bg border-0 rounded-lg focus:ring-2 focus:ring-brand-primary/50 outline-none text-[15px]" />
             </div>
           </div>
 

@@ -68,8 +68,9 @@ const businessSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 </head>
 <body class="bg-white text-dark-light">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-primary focus:text-white focus:rounded-lg">Skip to main content</a>
   <Header currentPath={Astro.url.pathname} />
-  <main>
+  <main id="main">
     <slot />
   </main>
   <Footer />

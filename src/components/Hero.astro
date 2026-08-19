@@ -15,7 +15,7 @@ const { title, subtitle, image, compact = false, primaryCta, secondaryCta, badge
 <section class:list={["relative overflow-hidden hero-grain hero-brand", compact ? "py-14 md:py-20" : "py-16 md:py-24 lg:py-28"]}>
   {image ? (
     <div class="absolute inset-0">
-      <img src={image} alt="" class="w-full h-full object-cover" loading="eager" />
+      <img src={image} alt="" class="w-full h-full object-cover" loading="eager" fetchpriority="high" />
       <div class="absolute inset-0 bg-gradient-to-br from-dark/85 via-dark/70 to-dark/55"></div>
     </div>
   ) : (
@@ -55,7 +55,7 @@ const { title, subtitle, image, compact = false, primaryCta, secondaryCta, badge
           {primaryCta && (
             <a href={primaryCta.href} class="btn-lift inline-flex items-center px-8 py-4 bg-white text-brand-primary-dark hover:bg-white/90 text-sm font-bold uppercase tracking-wider rounded-full">
               {primaryCta.label}
-              <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              <svg aria-hidden="true" class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
           )}
           {secondaryCta && (

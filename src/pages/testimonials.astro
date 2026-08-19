@@ -38,7 +38,7 @@ const reviews = [
   <Hero
     title="What students say"
     subtitle="For over 40 years, people have kept coming back to Joanie's classes. Here's why."
-    image="/images/villages-sawgrass-group.jpg"
+    image="/images/villages-sawgrass-group.webp"
     compact={true}
     badges={["5,000+ students coached", "Active senior favorite"]}
   />
@@ -50,8 +50,9 @@ const reviews = [
           <div class="fade-in-up break-inside-avoid mb-7 bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">
             <div class="flex gap-1 mb-4 text-brand-secondary">
               {[1,2,3,4,5].map(() => (
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6L12 2z"/></svg>
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17.3 5.8 20.6l1.6-6.7L2.2 8.9l6.9-.6L12 2z"/></svg>
               ))}
+              <span class="sr-only">Rated 5 out of 5 stars</span>
             </div>
             <p class="text-[17px] text-dark-light leading-relaxed mb-6">"{r.quote}"</p>
             <div class="font-bold text-dark">{r.name}</div>
