@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StatBar from '../components/StatBar.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 
-const YOUTUBE = 'https://www.youtube.com/@VillagesHealthyLiving/membership';
+const ONLINE = 'https://mylivegevity.com';
 
 // Rotating hero: high-res photos of Joanie's classes in The Villages
 const heroImages = [
@@ -12,7 +12,7 @@ const heroImages = [
   '/images/joanie-class.webp',
   '/images/villages-members.webp',
 ];
-const heroBadges = ['The Villages, FL', 'Active senior fitness', 'All levels welcome'];
+const heroBadges = ['The Villages, FL', 'Fitness for Active Adults', 'All levels welcome'];
 
 const classes = [
   {
@@ -39,7 +39,7 @@ const classes = [
 
 const reasons = [
   { title: 'Teaching since 1982', text: 'Four decades of real coaching experience. Joanie has guided thousands of bodies safely and effectively.' },
-  { title: 'Built for active seniors', text: 'Every class is designed to build strength, mobility and durability for this stage of life. Never one-size-fits-all.' },
+  { title: 'Built for active adults', text: 'Every class is designed to build strength, mobility and durability for this stage of life. Never one-size-fits-all.' },
   { title: 'Energy that’s contagious', text: 'Students describe Joanie’s classes as the highlight of their week. You’ll work hard and leave smiling.' },
   { title: 'Right here in The Villages', text: 'Classes meet at recreation centers around The Villages. Convenient, friendly and close to home.' },
 ];
@@ -64,8 +64,8 @@ const testimonials = [
 ---
 
 <BaseLayout
-  title="Active Senior Fitness Classes in The Villages, FL"
-  description="Low-impact fitness classes for active seniors in The Villages, FL. Joanie has taught fitness since 1982: kickboxing, Bodysculpt, Coresculpt and a free weekly class at Sawgrass."
+  title="Fitness for Active Adults in The Villages, FL"
+  description="Low-impact fitness classes for active adults in The Villages, FL. Joanie has taught fitness since 1982: kickboxing, Bodysculpt, Coresculpt and a free weekly class at Sawgrass."
 >
   <!-- Rotating hi-res photo hero -->
   <section class="relative overflow-hidden hero-grain py-24 md:py-32 lg:py-40">
@@ -111,7 +111,7 @@ const testimonials = [
             Take a Free Class
             <svg aria-hidden="true" class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           </a>
-          <a href={YOUTUBE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white text-sm font-bold uppercase tracking-wider rounded-full backdrop-blur-sm">
+          <a href={ONLINE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white text-sm font-bold uppercase tracking-wider rounded-full backdrop-blur-sm">
             Work Out Online
           </a>
         </div>
@@ -230,11 +230,11 @@ const testimonials = [
     </div>
   </section>
 
-  <!-- Online / YouTube teaser -->
+  <!-- Online classes teaser -->
   <section class="py-20 md:py-28 bg-light-bg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
       <div class="fade-in-up order-2 lg:order-1">
-        <a href={YOUTUBE} target="_blank" rel="noopener" class="group block relative rounded-2xl overflow-hidden shadow-xl aspect-video bg-dark" aria-label="Open Joanie's YouTube channel">
+        <a href={ONLINE} target="_blank" rel="noopener" class="group block relative rounded-2xl overflow-hidden shadow-xl aspect-video bg-dark" aria-label="Open Joanie's online video library at MyLivegevity">
           <img src="/images/villages-barre.webp" alt="Joanie leading a class" width="1400" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-80 group-hover:opacity-95 transition-opacity" />
           <div class="absolute inset-0 flex items-center justify-center">
             <span class="w-20 h-20 rounded-full bg-brand-secondary group-hover:scale-110 transition-transform flex items-center justify-center shadow-lg">
@@ -247,11 +247,10 @@ const testimonials = [
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Can't make it in person?</span>
         <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-6">Work out with Joanie online</h2>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-8">
-          Joanie's <strong>Villages Healthy Living</strong> channel brings her classes to your living
-          room. Your first class is free, then join through membership to unlock the full library
-          and follow along anytime, at your own pace.
+          Joanie's video library at <strong>MyLivegevity</strong> brings her classes to your living
+          room. Follow along anytime, at your own pace, on your TV, tablet or phone.
         </p>
-        <a href={YOUTUBE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
+        <a href={ONLINE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
           Work Out Online
         </a>
       </div>

@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/classes.ics",
+      "destination": "https://p101-caldav.icloud.com/published/2/MjIwNTI1MTAwMjIwNTI1MUt7Xb1KQz5uX90xktjc_h5zAS9N5lccCt4iAAwfkhVM5uAgoL2XfGs4rLEkFxpDk60qSvM3tMlYvdO9ZJN8XmQ"
+    }
+  ]
+}

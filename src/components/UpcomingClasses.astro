@@ -1,0 +1,345 @@
+---
+// Live schedule pulled from Joanie's published iCloud calendar.
+// The feed is proxied through /api/classes.ics (see vercel.json) because
+// iCloud's published-calendar endpoint sends no CORS headers.
+---
+
+<section class="py-20 md:py-28" id="upcoming">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
+      <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Live Schedule</span>
+      <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Upcoming classes</h2>
+      <p class="text-lg text-dark-light/80">
+        Straight from Joanie's calendar, so it's always up to date. All times are Eastern.
+      </p>
+    </div>
+
+    <div id="upcoming-status" class="text-center text-dark-light/70 py-10" role="status">
+      Loading the latest schedule&hellip;
+    </div>
+
+    <div id="upcoming-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 hidden"></div>
+
+    <template id="upcoming-card-template">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-7 flex flex-col">
+        <div class="flex items-start gap-4 mb-5">
+          <div data-slot="datebox" class="flex-shrink-0 w-16 rounded-xl bg-brand-primary/10 text-brand-primary text-center py-2">
+            <div data-slot="month" class="text-[11px] font-bold uppercase tracking-widest"></div>
+            <div data-slot="day" class="font-heading text-2xl leading-tight"></div>
+            <div data-slot="weekday" class="text-[11px] font-semibold uppercase tracking-wider"></div>
+          </div>
+          <div class="min-w-0">
+            <h3 data-slot="name" class="text-xl text-dark leading-snug"></h3>
+            <span data-slot="code" class="hidden mt-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-full"></span>
+          </div>
+        </div>
+        <ul class="space-y-2.5 text-[15px] text-dark-light mb-6">
+          <li class="flex items-center gap-2.5">
+            <svg aria-hidden="true" class="w-5 h-5 text-brand-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+            <span data-slot="time"></span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg aria-hidden="true" class="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.7 10c0 4.4-5.7 10-5.7 10S6.3 14.4 6.3 10a5.7 5.7 0 1 1 11.4 0z"/><circle cx="12" cy="10" r="2.3"/></svg>
+            <span data-slot="location"></span>
+          </li>
+        </ul>
+        <details class="relative mt-auto" data-slot="menu">
+          <summary class="btn-lift list-none cursor-pointer inline-flex items-center justify-center w-full px-5 py-3 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full select-none">
+            <svg aria-hidden="true" class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M3 9h18M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+            Add to Calendar
+          </summary>
+          <div class="absolute left-0 right-0 bottom-full mb-2 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-20">
+            <a data-slot="apple" href="#" class="block px-5 py-3 text-sm font-semibold text-dark hover:bg-light-bg">Apple Calendar</a>
+            <a data-slot="google" href="#" target="_blank" rel="noopener" class="block px-5 py-3 text-sm font-semibold text-dark hover:bg-light-bg border-t border-gray-100">Google Calendar</a>
+            <a data-slot="outlook" href="#" target="_blank" rel="noopener" class="block px-5 py-3 text-sm font-semibold text-dark hover:bg-light-bg border-t border-gray-100">Outlook</a>
+          </div>
+        </details>
+      </div>
+    </template>
+  </div>
+</section>
+
+<script>
+  const FEED_URL = '/api/classes.ics';
+  const TZ = 'America/New_York';
+  const WINDOW_DAYS = 35;
+  const MAX_CARDS = 12;
+
+  const statusEl = document.getElementById('upcoming-status');
+  const gridEl = document.getElementById('upcoming-grid');
+  const tpl = document.getElementById('upcoming-card-template') as HTMLTemplateElement | null;
+
+  const CLASS_RE = /kickbox|bodysculpt|coresculpt/i;
+  const CANCEL_RE = /(^|\s)no\s|no class|skip|cancel|closed/i;
+  const EXCLUDE_RE = /filming|expo|birthday|personal training|documentary/i;
+
+  function unescapeICS(s: string): string {
+    return s.replace(/\\n/gi, '\n').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\\\/g, '\\');
+  }
+
+  // Epoch (ms) for a wall-clock time in TZ, DST-correct via two-pass offset lookup.
+  function zonedEpoch(y: number, mo: number, d: number, h: number, mi: number, s: number): number {
+    const asUTC = Date.UTC(y, mo - 1, d, h, mi, s);
+    let t = asUTC;
+    for (let i = 0; i < 2; i++) t = asUTC - tzOffsetMs(t);
+    return t;
+  }
+  function tzOffsetMs(t: number): number {
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: TZ, hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    });
+    const p: Record<string, string> = {};
+    for (const part of dtf.formatToParts(new Date(t))) p[part.type] = part.value;
+    const wallAsUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+    return wallAsUTC - t;
+  }
+
+  // "20260824T103000" (+ optional Z) -> epoch ms; date-only values return null.
+  function parseICSDate(value: string, isUTC: boolean): number | null {
+    const m = value.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+    if (!m || !m[4]) return null;
+    const [, y, mo, d, h, mi, s, z] = m;
+    if (z || isUTC) return Date.UTC(+y, +mo - 1, +d, +h, +mi, +(s || 0));
+    return zonedEpoch(+y, +mo, +d, +h, +mi, +(s || 0));
+  }
+
+  interface RawEvent {
+    summary: string; location: string;
+    start: number; end: number;
+    rrule: Record<string, string> | null;
+    exdates: Set<number>;
+    recurring: boolean;
+  }
+
+  function parseICS(text: string): RawEvent[] {
+    // Unfold continuation lines
+    const lines = text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/);
+    const events: RawEvent[] = [];
+    let cur: Record<string, any> | null = null;
+    for (const line of lines) {
+      if (line === 'BEGIN:VEVENT') { cur = { exdates: [] }; continue; }
+      if (line === 'END:VEVENT') {
+        if (cur && cur.DTSTART != null) {
+          const start = cur.DTSTART as number;
+          const end = (cur.DTEND as number) || start + 60 * 60000;
+          events.push({
+            summary: cur.SUMMARY || '', location: cur.LOCATION || '',
+            start, end,
+            rrule: cur.RRULE || null,
+            exdates: new Set(cur.exdates as number[]),
+            recurring: !!cur.RRULE,
+          });
+        }
+        cur = null; continue;
+      }
+      if (!cur) continue;
+      const idx = line.indexOf(':');
+      if (idx < 0) continue;
+      const left = line.slice(0, idx);
+      const value = line.slice(idx + 1);
+      const [prop, ...params] = left.split(';');
+      const isUTC = value.endsWith('Z');
+      if (prop === 'SUMMARY' || prop === 'LOCATION') cur[prop] = unescapeICS(value);
+      else if (prop === 'DTSTART' || prop === 'DTEND') cur[prop] = parseICSDate(value, isUTC);
+      else if (prop === 'EXDATE') {
+        for (const v of value.split(',')) {
+          const t = parseICSDate(v.trim(), isUTC);
+          if (t != null) cur.exdates.push(t);
+        }
+      } else if (prop === 'RRULE') {
+        const rule: Record<string, string> = {};
+        for (const kv of value.split(';')) {
+          const [k, v] = kv.split('=');
+          if (k && v) rule[k] = v;
+        }
+        cur.RRULE = rule;
+      }
+    }
+    return events;
+  }
+
+  interface Occurrence {
+    name: string; code: string; location: string; fullLocation: string;
+    start: number; end: number; recurring: boolean;
+  }
+
+  // Expand one event into occurrences inside [from, to]. Weekly rules step the
+  // wall-clock date so class times stay stable across DST changes.
+  function expand(ev: RawEvent, from: number, to: number): { start: number; end: number }[] {
+    const dur = ev.end - ev.start;
+    if (!ev.rrule) {
+      return ev.start >= from && ev.start <= to ? [{ start: ev.start, end: ev.start + dur }] : [];
+    }
+    if (ev.rrule.FREQ !== 'WEEKLY') {
+      return ev.start >= from && ev.start <= to ? [{ start: ev.start, end: ev.start + dur }] : [];
+    }
+    const interval = Math.max(1, parseInt(ev.rrule.INTERVAL || '1', 10));
+    const until = ev.rrule.UNTIL ? parseICSDate(ev.rrule.UNTIL, true) : null;
+    const count = ev.rrule.COUNT ? parseInt(ev.rrule.COUNT, 10) : null;
+    // Recover the wall-clock date/time of DTSTART in TZ, then step by whole days.
+    const dtf = new Intl.DateTimeFormat('en-US', {
+      timeZone: TZ, hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    });
+    const p: Record<string, string> = {};
+    for (const part of dtf.formatToParts(new Date(ev.start))) p[part.type] = part.value;
+    const base = { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+
+    const out: { start: number; end: number }[] = [];
+    for (let n = 0; n < 400; n++) {
+      const dayShift = n * 7 * interval;
+      const dt = new Date(Date.UTC(base.y, base.mo - 1, base.d + dayShift));
+      const start = zonedEpoch(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), base.h, base.mi, base.s);
+      if (count != null && n >= count) break;
+      if (until != null && start > until) break;
+      if (start > to) break;
+      if (start >= from && !ev.exdates.has(start)) out.push({ start, end: start + dur });
+    }
+    return out;
+  }
+
+  function cleanName(summary: string): { name: string; code: string } {
+    let name = (summary.split('\n')[0] || '').trim();
+    let code = '';
+    const m = name.match(/\b(HEA\s?\d{2,4}|\d{3,4})\b/i);
+    if (m) {
+      code = m[1].toUpperCase().replace(/\s+/g, '');
+      name = name.replace(m[0], '');
+    }
+    name = name.replace(/\s{2,}/g, ' ').replace(/[\s,;-]+$/g, '').replace(/^[\s,;-]+/g, '').trim();
+    name = name.replace(/\b(kickboxing|bodysculpt|coresculpt)\b/gi,
+      (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    return { name: name || summary.trim(), code };
+  }
+
+  function fmtGoogleUTC(t: number): string {
+    return new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  }
+
+  function buildICS(o: Occurrence): string {
+    const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    return [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JoanieFit//Class Schedule//EN',
+      'BEGIN:VEVENT',
+      `UID:joaniefit-${o.start}@joaniefit.com`,
+      `DTSTAMP:${fmtGoogleUTC(Date.now())}`,
+      `DTSTART:${fmtGoogleUTC(o.start)}`,
+      `DTEND:${fmtGoogleUTC(o.end)}`,
+      `SUMMARY:${esc(o.name + (o.code ? ' (' + o.code + ')' : ''))}`,
+      `LOCATION:${esc(o.fullLocation.replace(/\n/g, ', '))}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+  }
+
+  function render(occurrences: Occurrence[]) {
+    if (!tpl || !gridEl || !statusEl) return;
+    const fmtDate = new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric', weekday: 'short' });
+    const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+
+    for (const o of occurrences) {
+      const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const q = (slot: string) => node.querySelector(`[data-slot="${slot}"]`) as HTMLElement;
+
+      const parts: Record<string, string> = {};
+      for (const part of fmtDate.formatToParts(new Date(o.start))) parts[part.type] = part.value;
+      q('month').textContent = parts.month;
+      q('day').textContent = parts.day;
+      q('weekday').textContent = parts.weekday;
+      q('name').textContent = o.name;
+      if (o.code) {
+        q('code').textContent = 'Catalog ' + o.code;
+        q('code').classList.remove('hidden');
+        q('code').classList.add('inline-block');
+      }
+      q('time').textContent = `${fmtTime.format(new Date(o.start))} \u2013 ${fmtTime.format(new Date(o.end))} ET`;
+      q('location').textContent = o.location;
+
+      const title = o.name + (o.code ? ` (${o.code})` : '');
+      const loc = o.fullLocation.replace(/\n/g, ', ');
+      (q('google') as HTMLAnchorElement).href =
+        'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+        `&text=${encodeURIComponent(title)}` +
+        `&dates=${fmtGoogleUTC(o.start)}/${fmtGoogleUTC(o.end)}` +
+        `&location=${encodeURIComponent(loc)}&ctz=${TZ}`;
+      (q('outlook') as HTMLAnchorElement).href =
+        'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent' +
+        `&subject=${encodeURIComponent(title)}` +
+        `&startdt=${new Date(o.start).toISOString()}&enddt=${new Date(o.end).toISOString()}` +
+        `&location=${encodeURIComponent(loc)}`;
+      const apple = q('apple') as HTMLAnchorElement;
+      apple.addEventListener('click', (e) => {
+        e.preventDefault();
+        const blob = new Blob([buildICS(o)], { type: 'text/calendar' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'joaniefit-class.ics';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      });
+
+      gridEl.appendChild(node);
+    }
+
+    // Only one dropdown open at a time
+    const menus = gridEl.querySelectorAll('details[data-slot="menu"]');
+    menus.forEach((d) => d.addEventListener('toggle', () => {
+      if ((d as HTMLDetailsElement).open) menus.forEach((x) => { if (x !== d) (x as HTMLDetailsElement).open = false; });
+    }));
+
+    statusEl.classList.add('hidden');
+    gridEl.classList.remove('hidden');
+  }
+
+  async function load() {
+    if (!statusEl) return;
+    try {
+      const res = await fetch(FEED_URL);
+      if (!res.ok) throw new Error(`feed ${res.status}`);
+      const events = parseICS(await res.text());
+      const now = Date.now();
+      const to = now + WINDOW_DAYS * 86400000;
+
+      const cancelled = new Set<number>();
+      for (const ev of events) {
+        if (!CANCEL_RE.test(ev.summary)) continue;
+        for (const occ of expand(ev, now, to)) cancelled.add(occ.start);
+      }
+
+      const found = new Map<string, Occurrence>();
+      for (const ev of events) {
+        if (!CLASS_RE.test(ev.summary) || CANCEL_RE.test(ev.summary) || EXCLUDE_RE.test(ev.summary)) continue;
+        const { name, code } = cleanName(ev.summary);
+        for (const occ of expand(ev, now, to)) {
+          if (cancelled.has(occ.start)) continue;
+          const key = `${name.toLowerCase()}|${occ.start}`;
+          const existing = found.get(key);
+          // A one-off event overrides the same slot of a recurring series
+          // (how Joanie notes location changes).
+          if (existing && existing.recurring === false && ev.recurring) continue;
+          found.set(key, {
+            name, code,
+            location: (ev.location.split('\n')[0] || 'The Villages, FL').trim(),
+            fullLocation: ev.location || 'The Villages, FL',
+            start: occ.start, end: occ.end, recurring: ev.recurring,
+          });
+        }
+      }
+
+      const upcoming = [...found.values()].sort((a, b) => a.start - b.start).slice(0, MAX_CARDS);
+      if (!upcoming.length) {
+        statusEl.textContent = 'No classes on the calendar for the next few weeks. Check the Enrichment Academy catalog for the next session.';
+        return;
+      }
+      render(upcoming);
+    } catch (err) {
+      statusEl.innerHTML =
+        'The live schedule couldn\u2019t be loaded right now. Please check the <a class="font-bold text-brand-primary underline" href="https://www.theenrichmentacademy.org/" target="_blank" rel="noopener">Enrichment Academy catalog</a> or try again shortly.';
+    }
+  }
+
+  load();
+</script>

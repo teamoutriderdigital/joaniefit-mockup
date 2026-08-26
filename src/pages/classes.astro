@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import UpcomingClasses from '../components/UpcomingClasses.astro';
 
 const classes = [
   {
@@ -28,12 +29,12 @@ const classes = [
 ---
 
 <BaseLayout
-  title="Senior Fitness Classes in The Villages, FL"
-  description="Low Impact Kickboxing, Bodysculpt and Coresculpt classes for active seniors in The Villages, FL. Register through the Enrichment Academy or try Joanie's free weekly class at Sawgrass."
+  title="Fitness Classes for Active Adults in The Villages, FL"
+  description="Low Impact Kickboxing, Bodysculpt and Coresculpt classes for active adults in The Villages, FL. Register through the Enrichment Academy or try Joanie's free weekly class at Sawgrass."
 >
   <Hero
     title="Classes in The Villages"
-    subtitle="Low-impact, high-energy group fitness designed for active seniors. Find the class that fits you, and start with one for free."
+    subtitle="Low-impact, high-energy group fitness designed for active adults. Find the class that fits you, and start with one for free."
     image="/images/villages-sawgrass-group.webp"
     compact={true}
     badges={["Low impact", "Motivational training", "All levels welcome"]}
@@ -84,8 +85,11 @@ const classes = [
     </div>
   </section>
 
+  <!-- Live upcoming schedule from Joanie's calendar -->
+  <UpcomingClasses />
+
   <!-- How to sign up / schedule -->
-  <section class="py-20 md:py-28" id="schedule">
+  <section class="py-20 md:py-28 bg-light-bg" id="schedule">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Getting Started</span>

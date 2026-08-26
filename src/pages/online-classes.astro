@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 
-const YT = 'https://www.youtube.com/@VillagesHealthyLiving/membership';
+const ONLINE = 'https://mylivegevity.com';
 
 const videos = [
   { title: 'Low-Impact Cardio Warm-Up', len: '12 min', level: 'All levels' },
@@ -15,42 +15,42 @@ const videos = [
 ---
 
 <BaseLayout
-  title="Online Classes with Villages Healthy Living"
-  description="Work out with Joanie online through the Villages Healthy Living YouTube channel. Low-impact, follow-along classes for active seniors. Your first class is free."
+  title="Online Classes with Joanie on MyLivegevity"
+  description="Work out with Joanie online through her video library at MyLivegevity. Low-impact, follow-along classes for active adults, anytime, at your own pace."
 >
   <Hero
     title="Work out with Joanie online"
-    subtitle="Joanie's Villages Healthy Living channel brings her low-impact classes to your living room. Your first class is free. Join through membership to unlock the full library."
+    subtitle="Joanie's video library on MyLivegevity brings her low-impact classes to your living room. Follow along anytime, at your own pace."
     image="/images/joanie-class.webp"
     compact={true}
-    badges={["1 class free", "Members get the full library", "Follow at your pace"]}
-    primaryCta={{ label: "Open the YouTube Channel", href: YT }}
+    badges={["Full video library", "Follow at your pace", "TV, tablet or phone"]}
+    primaryCta={{ label: "Visit MyLivegevity", href: ONLINE }}
   />
 
-  <!-- Channel intro -->
+  <!-- Library intro -->
   <section class="py-20 md:py-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
       <div class="fade-in-up">
-        <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">Villages Healthy Living</span>
+        <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">MyLivegevity</span>
         <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-6">Can't make it to class? Bring Joanie home.</h2>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-5">
           Whether you're traveling, the weather's keeping you in, or you just want to move on your
-          own schedule, Joanie's YouTube channel has follow-along workouts for every part of your week.
+          own schedule, Joanie's video library at MyLivegevity has follow-along workouts for every
+          part of your week.
         </p>
         <p class="text-lg text-dark-light/85 leading-relaxed mb-8">
-          Start with a free class to get a feel for it, then join the channel through membership to
-          unlock Joanie's full library of workouts, with the same energy and expert coaching, right
-          on your TV, tablet or phone.
+          It's the new home for all of Joanie's online classes, with the same energy and expert
+          coaching, right on your TV, tablet or phone.
         </p>
-        <a href={YT} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
-          <svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
-          Visit the Channel
+        <a href={ONLINE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">
+          <svg aria-hidden="true" class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Visit MyLivegevity
         </a>
       </div>
       <div class="fade-in-up">
         <div class="relative rounded-2xl overflow-hidden shadow-xl aspect-video bg-dark">
           <img src="/images/villages-barre.webp" alt="Joanie leading a workout" width="1400" height="1050" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-85" />
-          <a href={YT} target="_blank" rel="noopener" class="absolute inset-0 flex items-center justify-center group" aria-label="Open YouTube channel">
+          <a href={ONLINE} target="_blank" rel="noopener" class="absolute inset-0 flex items-center justify-center group" aria-label="Open Joanie's video library at MyLivegevity">
             <span class="w-20 h-20 rounded-full bg-brand-secondary group-hover:scale-110 transition-transform flex items-center justify-center shadow-lg">
               <svg aria-hidden="true" class="w-9 h-9 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </span>
@@ -60,17 +60,17 @@ const videos = [
     </div>
   </section>
 
-  <!-- Video grid (placeholders linking to channel) -->
+  <!-- Video grid (placeholders linking to the library) -->
   <section class="py-20 md:py-28 bg-light-bg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14 fade-in-up">
         <span class="text-brand-primary font-bold uppercase tracking-[0.2em] text-sm">A taste of the library</span>
         <h2 class="text-3xl md:text-4xl text-dark mt-3 mb-4">Workouts for every kind of day</h2>
-        <p class="text-lg text-dark-light/80">A sample of what you'll find on the channel: short or long, gentle or sweaty.</p>
+        <p class="text-lg text-dark-light/80">A sample of what you'll find in the library: short or long, gentle or sweaty.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
         {videos.map(v => (
-          <a href={YT} target="_blank" rel="noopener" class="fade-in-up group block bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-lg transition-all">
+          <a href={ONLINE} target="_blank" rel="noopener" class="fade-in-up group block bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-lg transition-all">
             <div class="relative aspect-video bg-dark overflow-hidden">
               <img src="/images/villages-sawgrass-group.webp" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500" />
               <span class="absolute inset-0 flex items-center justify-center">
@@ -88,23 +88,26 @@ const videos = [
         ))}
       </div>
       <div class="text-center mt-12 fade-in-up">
-        <a href={YT} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">See Every Video on YouTube</a>
+        <a href={ONLINE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Browse the Full Library</a>
       </div>
     </div>
   </section>
 
-  <!-- Livegevity teaser -->
+  <!-- MyLivegevity callout -->
   <section class="py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="rounded-2xl bg-dark text-white p-10 md:p-12 text-center relative overflow-hidden hero-grain">
         <div class="relative z-10">
-          <span class="text-brand-primary-light font-bold uppercase tracking-[0.2em] text-sm">Coming soon</span>
-          <h2 class="text-3xl text-white mt-3 mb-4">More on the way</h2>
+          <span class="text-brand-primary-light font-bold uppercase tracking-[0.2em] text-sm">On demand</span>
+          <h2 class="text-3xl text-white mt-3 mb-4">Joanie's workouts, wherever you are</h2>
           <p class="text-lg text-white/85 max-w-2xl mx-auto">
-            Joanie is building a full on-demand membership so you can access her complete library of
-            workouts from anywhere. Want to be the first to know when it launches?
+            MyLivegevity is the on-demand home of Joanie's complete library of workouts. Have a
+            question about getting started? Joanie is happy to help.
           </p>
-          <a href="/contact" class="btn-lift inline-flex items-center mt-8 px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Join the Waitlist</a>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <a href={ONLINE} target="_blank" rel="noopener" class="btn-lift inline-flex items-center justify-center px-8 py-4 bg-brand-primary hover:bg-brand-primary-dark text-white text-sm font-bold uppercase tracking-wider rounded-full">Go to MyLivegevity</a>
+            <a href="/contact" class="btn-lift inline-flex items-center justify-center px-8 py-4 border-2 border-white/40 hover:border-white hover:bg-white/10 text-white text-sm font-bold uppercase tracking-wider rounded-full">Ask Joanie</a>
+          </div>
         </div>
       </div>
     </div>
